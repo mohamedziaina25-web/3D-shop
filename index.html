@@ -2,636 +2,1149 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قصبة | QASBA — تجربة المتجر</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QASBA — Streetwear Store</title>
   <style>
     :root {
-      --bg: #F7F5F0;
-      --ink: #141414;
-      --emerald: #1E4D3B;
-      --terracotta: #C85A32;
+      --bg: #EFEFEF;
+      --surface: #F7F7F7;
       --card: #FFFFFF;
-      --muted: #66635D;
-      --border: #E5E0D5;
+      --ink: #111111;
+      --muted: #767676;
+      --line: #E0E0E0;
+      --accent: #1E4D3B;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    .topbar {
-      background: var(--ink);
-      color: var(--bg);
-      font-size: 12px;
-      text-align: center;
-      padding: 7px 12px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(247, 245, 240, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+    /* 1. Navbar */
+    .navbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 14px 18px 10px;
+      background: var(--bg);
     }
 
-    .brand {
+    .logo {
       font-weight: 900;
-      letter-spacing: 1px;
-      font-size: 18px;
+      font-size: 20px;
+      letter-spacing: 1.5px;
     }
 
-    .cart-btn {
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .icon-btn {
+      position: relative;
+      background: none;
+      border: 0;
+      padding: 4px;
+      cursor: pointer;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -2px;
+      right: -5px;
       background: var(--ink);
       color: #fff;
-      border: 0;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
+      font-size: 10px;
       font-weight: 700;
-      cursor: pointer;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
     }
 
-    .hero-note {
-      padding: 14px 16px 6px;
-    }
-
-    .hero-note h1 {
-      margin: 0 0 4px;
-      font-size: 20px;
-    }
-
-    .hero-note p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* حبل العرض الأفقي القابل للسحب */
-    .rack-section {
-      position: relative;
-      padding: 18px 0 24px;
-    }
-
-    .wire {
-      position: absolute;
-      top: 28px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: #B8B2A6;
-      z-index: 1;
-    }
-
-    .rack {
-      position: relative;
-      z-index: 2;
+    /* 2. Stories Row */
+    .stories-row {
       display: flex;
       gap: 14px;
       overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 0 16px 12px;
+      padding: 8px 18px 14px;
       scrollbar-width: none;
     }
 
-    .rack::-webkit-scrollbar {
+    .stories-row::-webkit-scrollbar {
       display: none;
     }
 
-    .hoodie-item {
-      flex: 0 0 175px;
-      scroll-snap-align: center;
+    .story {
+      flex: 0 0 auto;
       text-align: center;
       cursor: pointer;
     }
 
-    .hanger-hook {
-      width: 14px;
-      height: 14px;
-      border: 2px solid #555;
-      border-bottom: 0;
-      border-radius: 10px 10px 0 0;
-      margin: 0 auto 2px;
-      background: transparent;
+    .story-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #c85a32, #1e4d3b, #111111);
+      margin: 0 auto 6px;
     }
 
-    .side-frame {
+    .story-inner {
       width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 14px;
+      height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--bg);
       overflow: hidden;
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-      transition: transform 0.35s ease, border-color 0.35s ease;
-    }
-
-    .hoodie-item.active .side-frame {
-      border-color: var(--emerald);
-      transform: translateY(-4px);
-    }
-
-    .side-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .item-title {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .item-price {
-      font-size: 12px;
-      color: var(--emerald);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    /* لوحة المعاينة الدوارة 90 درجة */
-    .viewer-panel {
-      margin: 0 16px 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.06);
-    }
-
-    .viewer-stage {
-      perspective: 900px;
-      width: 210px;
-      aspect-ratio: 3 / 4;
-      margin: 0 auto 14px;
-    }
-
-    .rotator {
-      width: 100%;
-      height: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .rotator.spun-90 {
-      transform: rotateY(90deg);
-    }
-
-    .rotator img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .viewer-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      justify-content: center;
     }
 
-    .viewer-name {
-      font-size: 16px;
-      font-weight: 800;
+    .story-inner img {
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
     }
 
-    .viewer-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .sizes {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 12px 0 14px;
-    }
-
-    .size-btn {
-      padding: 9px 0;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+    .story-label {
+      font-size: 11px;
       color: var(--ink);
-      font-weight: 700;
-      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* 3. Subtitle */
+    .collection-banner {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 14px 0 8px;
+      text-transform: uppercase;
+    }
+
+    /* 4. Clothesline Stage (Exact Video Feel) */
+    .clothesline-stage {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .cable-svg {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      width: 100%;
+      height: 90px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .rack-track {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 22px 28vw 30px;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+
+    .rack-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .garment-slot {
+      flex: 0 0 155px;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transform-origin: top center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), flex-basis 0.4s ease;
       cursor: pointer;
     }
 
-    .size-btn.selected {
+    /* انحناء خفيف ليتبع تقوّس السلك */
+    .garment-slot:nth-child(odd) {
+      margin-top: 10px;
+    }
+
+    .garment-slot:nth-child(even) {
+      margin-top: 16px;
+    }
+
+    /* مشبك معدني + بطاقة السعر الصغيرة كما في الفيديو */
+    .clip-assembly {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 4;
+      margin-bottom: -10px;
+    }
+
+    .metal-hook {
+      width: 14px;
+      height: 22px;
+      border: 2px solid #2a2a2a;
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .price-tag-mini {
+      position: absolute;
+      top: 18px;
+      right: -28px;
+      background: #fff;
+      border: 1px solid #d4d4d4;
+      border-radius: 3px;
+      padding: 2px 5px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #111;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      white-space: nowrap;
+      transform: rotate(-6deg);
+    }
+
+    .garment-3d-wrap {
+      width: 150px;
+      height: 250px;
+      perspective: 1000px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .garment-card {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .garment-card.turning-90 {
+      transform: rotateY(90deg) scale(1.06);
+    }
+
+    .garment-card.front-on-rack {
+      transform: rotateY(0deg) scale(1.12);
+    }
+
+    .garment-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.16));
+      pointer-events: none;
+    }
+
+    .tap-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -8px;
+    }
+
+    /* 5. Product Detail Overlay (Exact Second Half of Video) */
+    .product-modal {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 22px 26px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .product-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .modal-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .close-pill {
+      background: none;
+      border: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+
+    .modal-garment-stage {
+      width: 220px;
+      height: 255px;
+      perspective: 1000px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 8px;
+    }
+
+    .modal-garment-rotator {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-garment-rotator.flip-view {
+      transform: rotateY(90deg);
+    }
+
+    .modal-garment-rotator img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.16));
+    }
+
+    .item-counter {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .modal-price {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 4px 0 14px;
+      font-weight: 500;
+    }
+
+    /* Front / Back Tabs */
+    .view-tabs {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 14px;
+    }
+
+    .view-tab {
+      background: none;
+      border: 0;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 4px 2px;
+      cursor: pointer;
+      border-bottom: 1.5px solid transparent;
+      font-weight: 500;
+    }
+
+    .view-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+      font-weight: 700;
+    }
+
+    .size-caption {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Circular Size Buttons (S M L XL) */
+    .size-circles {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .size-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #D0D0D0;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .size-circle.selected {
       background: var(--ink);
       color: #fff;
       border-color: var(--ink);
     }
 
-    .add-btn {
+    .cta-add {
       width: 100%;
-      padding: 13px;
-      border-radius: 12px;
+      max-width: 330px;
+      height: 48px;
+      border-radius: 999px;
       border: 0;
-      background: var(--emerald);
+      background: var(--ink);
       color: #fff;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 600;
       cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
     }
 
-    /* نافذة السلة والطلب */
-    .drawer-backdrop {
+    .cta-add:active {
+      transform: scale(0.98);
+    }
+
+    .cta-add.loading {
+      background: #8E8E8E;
+    }
+
+    .view-cart-link {
+      margin-top: 12px;
+      background: none;
+      border: 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* 6. Cart Drawer (Exact Final Frame of Video) */
+    .cart-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.45);
-      display: none;
-      align-items: flex-end;
-      z-index: 50;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
     }
 
-    .drawer-backdrop.open {
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-sheet {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(92vw, 390px);
+      background: #F4F4F4;
+      z-index: 61;
+      transform: translateX(-100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
+      flex-direction: column;
+      padding: 18px 18px 24px;
     }
 
-    .drawer {
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--bg);
-      border-radius: 20px 20px 0 0;
-      padding: 18px 16px 28px;
+    .cart-overlay.open .cart-sheet {
+      transform: translateX(0);
     }
 
-    .drawer-top {
+    .cart-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .x-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #D2D2D2;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .cart-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-thumb {
+      width: 58px;
+      height: 70px;
+      border-radius: 8px;
+      background: #EAEAEA;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .cart-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cart-meta {
+      flex: 1;
+    }
+
+    .cart-meta-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cart-meta-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 2px 0 8px;
+    }
+
+    .qty-bar {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #DCDCDC;
+      border-radius: 999px;
+      height: 28px;
+      padding: 0 6px;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .qty-bar button {
+      background: none;
+      border: 0;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .dz-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dz-inputs input,
+    .dz-inputs select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #D5D5D5;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .shipping-note {
+      font-size: 11px;
+      color: var(--muted);
       margin-bottom: 12px;
     }
 
-    .close-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cart-row {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
-
-    .remove-link {
-      color: var(--terracotta);
-      background: none;
-      border: 0;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .field {
-      margin-top: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .field input, .field select {
+    .checkout-btn {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 14px;
-    }
-
-    .summary {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-    }
-
-    .summary div {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .total-line {
-      font-weight: 900;
-      font-size: 16px;
-      color: var(--emerald);
-    }
-
-    .confirm-btn {
-      width: 100%;
-      margin-top: 12px;
-      padding: 13px;
+      height: 46px;
+      border-radius: 999px;
       border: 0;
-      border-radius: 12px;
       background: var(--ink);
       color: #fff;
-      font-weight: 800;
       font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .msg {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #e3f1ea;
-      color: var(--emerald);
-      font-size: 13px;
+    .success-toast {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--accent);
       font-weight: 700;
+      text-align: center;
       display: none;
     }
   </style>
 </head>
 <body>
-  <div class="topbar">توصيل إلى الولايات الجزائرية — الدفع عند الاستلام</div>
 
-  <header>
-    <div class="brand">QASBA / قصبة</div>
-    <button class="cart-btn" id="openCartBtn">السلة (<span id="cartCount">0</span>)</button>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="logo">QASBA</div>
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20c1.5-4 12.5-4 14 0"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="openCartBtn" aria-label="Cart">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 7h12l1 13H5L6 7z"></path>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
   </header>
 
-  <section class="hero-note">
-    <h1>تشكيلة الهوديات السامبل</h1>
-    <p>اسحب الحبل أفقياً واضغط على أي هودي لتدويره 90° واختيار المقاس</p>
+  <!-- Stories Row -->
+  <section class="stories-row" id="storiesRow"></section>
+
+  <!-- Subtitle -->
+  <div class="collection-banner">NEW COLLECTION &nbsp;•&nbsp; ALGERIAN STREETWEAR</div>
+
+  <!-- Curved Cable + Hanging Side Hoodies -->
+  <section class="clothesline-stage">
+    <svg class="cable-svg" viewBox="0 0 400 90" preserveAspectRatio="none">
+      <path d="M -10 10 Q 200 44 410 10" fill="none" stroke="#8C8C8C" stroke-width="2" />
+    </svg>
+    <div class="rack-track" id="rackTrack"></div>
   </section>
 
-  <section class="rack-section">
-    <div class="wire"></div>
-    <div class="rack" id="rack"></div>
-  </section>
+  <div class="tap-hint">اسحب السلك واضغط على أي هودي لتدويره 90°</div>
 
-  <section class="viewer-panel">
-    <div class="viewer-stage">
-      <div class="rotator" id="rotator">
-        <img id="viewerImg" src="" alt="هودي" />
+  <!-- Quick View Product Modal -->
+  <div class="product-modal" id="productModal">
+    <div class="modal-top">
+      <div class="logo" style="font-size:16px;">QASBA</div>
+      <button class="close-pill" id="closeModalBtn">Close &nbsp;✕</button>
+    </div>
+
+    <div class="modal-garment-stage">
+      <div class="modal-garment-rotator" id="modalRotator">
+        <img id="modalImg" src="" alt="Hoodie" />
       </div>
     </div>
 
-    <div class="viewer-header">
-      <div class="viewer-name" id="viewerName"></div>
-      <div class="viewer-price" id="viewerPrice"></div>
+    <div class="item-counter" id="modalCounter">01 / 05</div>
+    <h2 class="modal-title" id="modalTitle">Hoodie Emerald</h2>
+    <div class="modal-price" id="modalPrice">4,500 DZD</div>
+
+    <div class="view-tabs">
+      <button type="button" class="view-tab active" data-view="front">Front</button>
+      <button type="button" class="view-tab" data-view="back">Back</button>
     </div>
 
-    <div class="sizes" id="sizesBox">
-      <button type="button" class="size-btn selected" data-size="S">S</button>
-      <button type="button" class="size-btn" data-size="M">M</button>
-      <button type="button" class="size-btn" data-size="L">L</button>
-      <button type="button" class="size-btn" data-size="XL">XL</button>
+    <div class="size-caption">SIZE</div>
+    <div class="size-circles" id="sizeCircles">
+      <button type="button" class="size-circle selected" data-size="S">S</button>
+      <button type="button" class="size-circle" data-size="M">M</button>
+      <button type="button" class="size-circle" data-size="L">L</button>
+      <button type="button" class="size-circle" data-size="XL">XL</button>
     </div>
 
-    <button type="button" class="add-btn" id="addToCartBtn">أضف إلى السلة</button>
-  </section>
+    <button type="button" class="cta-add" id="modalAddBtn">Add to cart</button>
+    <button type="button" class="view-cart-link" id="viewCartLink">View cart</button>
+  </div>
 
-  <div class="drawer-backdrop" id="drawerBackdrop">
-    <div class="drawer">
-      <div class="drawer-top">
-        <strong>سلة الطلب</strong>
-        <button type="button" class="close-btn" id="closeCartBtn">إغلاق</button>
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay">
+    <aside class="cart-sheet">
+      <div class="cart-header">
+        <h2>Cart</h2>
+        <button type="button" class="x-circle" id="closeCartBtn">✕</button>
       </div>
 
-      <div id="cartItems"></div>
+      <div class="cart-list" id="cartList"></div>
 
-      <div class="field">
-        <label>الاسم الكامل</label>
-        <input type="text" id="customerName" placeholder="مثال: محمد زيانة" />
+      <div class="cart-footer">
+        <div class="dz-inputs">
+          <input type="text" id="custName" placeholder="الاسم الكامل" />
+          <input type="tel" id="custPhone" placeholder="05 / 06 / 07..." />
+        </div>
+        <div class="dz-inputs" style="grid-template-columns:1fr;">
+          <select id="wilayaSelect">
+            <option value="600" selected>14 - تيارت (توصيل 600 د.ج)</option>
+            <option value="500">16 - الجزائر العاصمة (توصيل 500 د.ج)</option>
+            <option value="500">31 - وهران (توصيل 500 د.ج)</option>
+            <option value="650">25 - قسنطينة (توصيل 650 د.ج)</option>
+            <option value="950">11 - تمنراست (توصيل 950 د.ج)</option>
+          </select>
+        </div>
+
+        <div class="total-row">
+          <span>Estimated total</span>
+          <span id="estimatedTotal">0 DZD</span>
+        </div>
+        <div class="shipping-note">الدفع عند الاستلام — شامل سعر التوصيل للولاية</div>
+        <button type="button" class="checkout-btn" id="checkoutBtn">Check out</button>
+        <div class="success-toast" id="successToast">تم تأكيد طلبك التجريبي بنجاح ✓</div>
       </div>
-
-      <div class="field">
-        <label>رقم الهاتف</label>
-        <input type="tel" id="customerPhone" placeholder="05 / 06 / 07..." />
-      </div>
-
-      <div class="field">
-        <label>الولاية</label>
-        <select id="wilayaSelect">
-          <option value="600" selected>تيارت (14) — 600 د.ج</option>
-          <option value="500">الجزائر العاصمة (16) — 500 د.ج</option>
-          <option value="500">وهران (31) — 500 د.ج</option>
-          <option value="650">قسنطينة (25) — 650 د.ج</option>
-          <option value="950">تمنراست (11) — 950 د.ج</option>
-        </select>
-      </div>
-
-      <div class="summary">
-        <div><span>المجموع الفرعي:</span><strong id="subtotalText">0 د.ج</strong></div>
-        <div><span>التوصيل:</span><strong id="shippingText">600 د.ج</strong></div>
-        <div class="total-line"><span>الإجمالي:</span><span id="totalText">600 د.ج</span></div>
-      </div>
-
-      <button type="button" class="confirm-btn" id="confirmOrderBtn">تأكيد الطلب</button>
-      <div class="msg" id="orderMsg">تم تسجيل طلبك التجريبي بنجاح.</div>
-    </div>
+    </aside>
   </div>
 
   <script>
-    // ضع هنا روابط أو مسارات صور الهوديات الجانبية الخمسة
-    const hoodies = [
+    // مولد رسومات SVG نظيفة للهودي (جنب / أمام / خلف) ليعمل الموقع فوراً بدون أي صورة مكسورة
+    // وعند وضع رابط صورتك الحقيقية في sideImg أو frontImg أو backImg سيستخدمها تلقائياً
+    function makeHoodieSVG(hex, shade, mode) {
+      let svg = "";
+      if (mode === "side") {
+        svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340">
+          <defs>
+            <linearGradient id="g_${hex.slice(1)}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="${hex}"/>
+              <stop offset="100%" stop-color="${shade}"/>
+            </linearGradient>
+          </defs>
+          <!-- Hanger hook -->
+          <path d="M108 18 C108 8, 120 8, 120 18 L114 34" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+          <!-- Hood side profile -->
+          <path d="M98 42 C132 34, 154 52, 150 86 C146 108, 128 112, 114 104 Z" fill="${shade}"/>
+          <!-- Body side profile -->
+          <path d="M84 54 C96 42, 118 44, 124 66 L132 266 C132 276, 82 278, 76 266 L74 96 C74 72, 78 60, 84 54 Z" fill="url(#g_${hex.slice(1)})"/>
+          <!-- Ribbed hem -->
+          <rect x="76" y="254" width="56" height="18" rx="4" fill="${shade}"/>
+          <!-- Hanging sleeve -->
+          <path d="M88 78 C104 78, 112 92, 114 118 L118 282 C118 290, 92 290, 90 282 L84 118 Z" fill="${hex}" stroke="${shade}" stroke-width="1.5"/>
+          <!-- Cuff -->
+          <rect x="91" y="274" width="26" height="18" rx="4" fill="${shade}"/>
+        </svg>`;
+      } else {
+        const pocket = mode === "front"
+          ? `<path d="M74 196 L146 196 L154 248 L66 248 Z" fill="${shade}" opacity="0.55"/>`
+          : `<path d="M76 54 Q110 86 144 54 L142 92 Q110 112 78 92 Z" fill="${shade}" opacity="0.75"/>`;
+        svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340">
+          <!-- Hanger -->
+          <path d="M110 14 C110 6, 120 6, 120 14 L115 26 L82 44 L148 44 L115 26" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Left & Right Sleeves -->
+          <path d="M62 54 L28 242 L48 246 L74 102 Z" fill="${shade}"/>
+          <path d="M158 54 L192 242 L172 246 L146 102 Z" fill="${shade}"/>
+          <!-- Cuffs -->
+          <rect x="27" y="238" width="21" height="16" rx="3" fill="${hex}"/>
+          <rect x="172" y="238" width="21" height="16" rx="3" fill="${hex}"/>
+          <!-- Torso -->
+          <path d="M64 50 L156 50 L162 268 L58 268 Z" fill="${hex}"/>
+          <!-- Hood -->
+          <path d="M76 46 C84 26, 136 26, 144 46 C136 68, 84 68, 76 46 Z" fill="${shade}"/>
+          ${pocket}
+          <!-- Waistband -->
+          <rect x="58" y="254" width="104" height="18" rx="3" fill="${shade}"/>
+        </svg>`;
+      }
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    // استبدل مسارات الصور بروابط صورك الحقيقية متى ما رفعتها
+    const PRODUCTS = [
       {
         id: 1,
-        name: "هودي سامبل — أخضر زمردي",
+        name: "Hoodie Emerald",
+        arName: "هودي زمردي",
         price: 4500,
-        sideImg: "side-emerald.jpg"
+        hex: "#1E4D3B",
+        shade: "#143629",
+        sideImg: "",
+        frontImg: "",
+        backImg: ""
       },
       {
         id: 2,
-        name: "هودي سامبل — عاجي دافئ",
+        name: "Hoodie Ivory",
+        arName: "هودي عاجي",
         price: 4500,
-        sideImg: "side-ivory.jpg"
+        hex: "#EAE4D7",
+        shade: "#CFC7B6",
+        sideImg: "",
+        frontImg: "",
+        backImg: ""
       },
       {
         id: 3,
-        name: "هودي سامبل — طيني / آجر",
+        name: "Hoodie Charcoal",
+        arName: "هودي فحمي",
         price: 4500,
-        sideImg: "side-terracotta.jpg"
+        hex: "#232323",
+        shade: "#121212",
+        sideImg: "",
+        frontImg: "",
+        backImg: ""
       },
       {
         id: 4,
-        name: "هودي سامبل — أسود فحمي",
+        name: "Hoodie Terracotta",
+        arName: "هودي طيني",
         price: 4500,
-        sideImg: "side-charcoal.jpg"
+        hex: "#B85735",
+        shade: "#8E3F23",
+        sideImg: "",
+        frontImg: "",
+        backImg: ""
       },
       {
         id: 5,
-        name: "هودي سامبل — أزرق رمادي",
+        name: "Hoodie Slate",
+        arName: "هودي أزرق رمادي",
         price: 4500,
-        sideImg: "side-slate.jpg"
+        hex: "#5D6D79",
+        shade: "#43505A",
+        sideImg: "",
+        frontImg: "",
+        backImg: ""
       }
-    ];
+    ].map(p => ({
+      ...p,
+      sideImg: p.sideImg || makeHoodieSVG(p.hex, p.shade, "side"),
+      frontImg: p.frontImg || makeHoodieSVG(p.hex, p.shade, "front"),
+      backImg: p.backImg || makeHoodieSVG(p.hex, p.shade, "back")
+    }));
 
-    let activeIndex = 0;
+    let currentIdx = 0;
+    let currentView = "front";
     let selectedSize = "S";
     let cart = [];
 
-    const rackEl = document.getElementById("rack");
-    const rotatorEl = document.getElementById("rotator");
-    const viewerImgEl = document.getElementById("viewerImg");
-    const viewerNameEl = document.getElementById("viewerName");
-    const viewerPriceEl = document.getElementById("viewerPrice");
-    const addToCartBtn = document.getElementById("addToCartBtn");
-    const cartCountEl = document.getElementById("cartCount");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-    const cartItemsEl = document.getElementById("cartItems");
+    const storiesRow = document.getElementById("storiesRow");
+    const rackTrack = document.getElementById("rackTrack");
+    const productModal = document.getElementById("productModal");
+    const modalRotator = document.getElementById("modalRotator");
+    const modalImg = document.getElementById("modalImg");
+    const modalCounter = document.getElementById("modalCounter");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalAddBtn = document.getElementById("modalAddBtn");
+    const viewCartLink = document.getElementById("viewCartLink");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartList = document.getElementById("cartList");
+    const cartBadge = document.getElementById("cartBadge");
     const wilayaSelect = document.getElementById("wilayaSelect");
-    const orderMsg = document.getElementById("orderMsg");
+    const estimatedTotal = document.getElementById("estimatedTotal");
+    const successToast = document.getElementById("successToast");
 
-    function formatDzd(num) {
-      return num.toLocaleString("ar-DZ") + " د.ج";
+    function formatPrice(val) {
+      return val.toLocaleString("en-US") + " DZD";
     }
 
-    function renderRack() {
-      rackEl.innerHTML = "";
-      hoodies.forEach((h, idx) => {
-        const item = document.createElement("div");
-        item.className = "hoodie-item" + (idx === activeIndex ? " active" : "");
-        item.innerHTML = `
-          <div class="hanger-hook"></div>
-          <div class="side-frame">
-            <img src="${h.sideImg}" alt="${h.name}" />
+    // Build Stories
+    PRODUCTS.forEach((p, idx) => {
+      const st = document.createElement("div");
+      st.className = "story";
+      st.innerHTML = `
+        <div class="story-ring">
+          <div class="story-inner">
+            <img src="${p.frontImg}" alt="${p.name}" />
           </div>
-          <div class="item-title">${h.name}</div>
-          <div class="item-price">${formatDzd(h.price)}</div>
-        `;
-        item.addEventListener("click", () => selectHoodieWithSpin(idx));
-        rackEl.appendChild(item);
+        </div>
+        <div class="story-label">Drop 0${idx + 1}</div>
+      `;
+      st.addEventListener("click", () => handleGarmentTap(idx));
+      storiesRow.appendChild(st);
+    });
+
+    // Build Hanging Rack
+    PRODUCTS.forEach((p, idx) => {
+      const slot = document.createElement("div");
+      slot.className = "garment-slot";
+      slot.id = "slot_" + idx;
+      slot.innerHTML = `
+        <div class="clip-assembly">
+          <div class="metal-hook"></div>
+          <div class="price-tag-mini">${p.price} DA</div>
+        </div>
+        <div class="garment-3d-wrap">
+          <div class="garment-card" id="card_${idx}">
+            <img id="rackImg_${idx}" src="${p.sideImg}" alt="${p.name}" />
+          </div>
+        </div>
+      `;
+      slot.addEventListener("click", () => handleGarmentTap(idx));
+      rackTrack.appendChild(slot);
+    });
+
+    // حركة اهتزاز خفيفة أثناء السحب الأفقي للسلك
+    let scrollTimer = null;
+    rackTrack.addEventListener("scroll", () => {
+      document.querySelectorAll(".garment-slot").forEach((el, i) => {
+        el.style.transform = i % 2 === 0 ? "rotate(2.2deg)" : "rotate(-2.2deg)";
       });
-    }
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        document.querySelectorAll(".garment-slot").forEach(el => {
+          el.style.transform = "rotate(0deg)";
+        });
+      }, 130);
+    });
 
-    function renderViewer(initial = false) {
-      const h = hoodies[activeIndex];
-      viewerNameEl.textContent = h.name;
-      viewerPriceEl.textContent = formatDzd(h.price);
+    // الحركة الأساسية: الضغط على الهودي المعلّق -> يدور 90 درجة للوجه الأمامي -> تفتح بطاقة المقاس
+    function handleGarmentTap(idx) {
+      currentIdx = idx;
+      currentView = "front";
+      const p = PRODUCTS[idx];
+      const card = document.getElementById("card_" + idx);
+      const rackImg = document.getElementById("rackImg_" + idx);
 
-      if (initial) {
-        viewerImgEl.src = h.sideImg;
-        return;
-      }
+      // 1. دوران 90 درجة على السلك
+      card.classList.add("turning-90");
 
-      rotatorEl.classList.add("spun-90");
       setTimeout(() => {
-        viewerImgEl.src = h.sideImg;
-        rotatorEl.classList.remove("spun-90");
-      }, 270);
+        // 2. تبديل الصورة من الجنب إلى الوجه الأمامي في منتصف اللفة
+        rackImg.src = p.frontImg;
+        card.classList.remove("turning-90");
+        card.classList.add("front-on-rack");
+      }, 240);
+
+      setTimeout(() => {
+        // 3. فتح نافذة المنتج والمقاسات
+        openProductModal(idx);
+      }, 560);
     }
 
-    function selectHoodieWithSpin(idx) {
-      activeIndex = idx;
-      renderRack();
-      renderViewer(false);
+    function openProductModal(idx) {
+      const p = PRODUCTS[idx];
+      modalCounter.textContent = `0${idx + 1} / 0${PRODUCTS.length}`;
+      modalTitle.textContent = `${p.name} — ${p.arName}`;
+      modalPrice.textContent = formatPrice(p.price);
+      modalImg.src = p.frontImg;
+
+      document.querySelectorAll(".view-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.view === "front");
+      });
+
+      modalAddBtn.textContent = "Add to cart";
+      modalAddBtn.classList.remove("loading");
+      viewCartLink.style.display = "none";
+      productModal.classList.add("open");
     }
 
-    document.querySelectorAll(".size-btn").forEach((btn) => {
+    function closeProductModal() {
+      productModal.classList.remove("open");
+      const p = PRODUCTS[currentIdx];
+      const card = document.getElementById("card_" + currentIdx);
+      const rackImg = document.getElementById("rackImg_" + currentIdx);
+
+      // إعادة الهودي لوضعية الجنب بدوران 90 درجة عكسي
+      card.classList.add("turning-90");
+      setTimeout(() => {
+        rackImg.src = p.sideImg;
+        card.classList.remove("turning-90", "front-on-rack");
+      }, 220);
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeProductModal);
+
+    // Front / Back Switch inside Modal
+    document.querySelectorAll(".view-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.view;
+        if (target === currentView) return;
+        currentView = target;
+
+        document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        modalRotator.classList.add("flip-view");
+        setTimeout(() => {
+          const p = PRODUCTS[currentIdx];
+          modalImg.src = target === "front" ? p.frontImg : p.backImg;
+          modalRotator.classList.remove("flip-view");
+        }, 210);
+      });
+    });
+
+    // Size Selection
+    document.querySelectorAll(".size-circle").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("selected"));
+        document.querySelectorAll(".size-circle").forEach(b => b.classList.remove("selected"));
         btn.classList.add("selected");
         selectedSize = btn.dataset.size;
       });
     });
 
-    addToCartBtn.addEventListener("click", () => {
-      const h = hoodies[activeIndex];
-      cart.push({
-        id: h.id,
-        name: h.name,
-        price: h.price,
-        size: selectedSize
-      });
-      updateCartUI();
+    // Add to Cart Flow (Matches Video: Add to cart -> Loading -> Added to cart -> Open Cart)
+    modalAddBtn.addEventListener("click", () => {
+      const p = PRODUCTS[currentIdx];
+      modalAddBtn.classList.add("loading");
+      modalAddBtn.textContent = "Adding...";
+
+      setTimeout(() => {
+        const existing = cart.find(item => item.id === p.id && item.size === selectedSize);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            id: p.id,
+            name: p.name,
+            size: selectedSize,
+            price: p.price,
+            img: p.frontImg,
+            qty: 1
+          });
+        }
+
+        renderCart();
+        modalAddBtn.classList.remove("loading");
+        modalAddBtn.textContent = "Added to cart";
+        viewCartLink.style.display = "inline-block";
+
+        setTimeout(() => {
+          closeProductModal();
+          openCart();
+        }, 550);
+      }, 380);
     });
 
-    function updateCartUI() {
-      cartCountEl.textContent = cart.length;
-      cartItemsEl.innerHTML = "";
+    viewCartLink.addEventListener("click", () => {
+      closeProductModal();
+      openCart();
+    });
 
-      if (cart.length === 0) {
-        cartItemsEl.innerHTML = `<p style="font-size:13px;color:#666;">السلة فارغة حالياً.</p>`;
-      } else {
-        cart.forEach((item, i) => {
-          const row = document.createElement("div");
-          row.className = "cart-row";
-          row.innerHTML = `
-            <div>
-              <strong>${item.name}</strong><br />
-              <span>المقاس: ${item.size} — ${formatDzd(item.price)}</span>
-            </div>
-            <button type="button" class="remove-link" onclick="removeItem(${i})">حذف</button>
-          `;
-          cartItemsEl.appendChild(row);
-        });
-      }
-
-      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-      const shipping = cart.length > 0 ? Number(wilayaSelect.value) : 0;
-      const total = subtotal + shipping;
-
-      document.getElementById("subtotalText").textContent = formatDzd(subtotal);
-      document.getElementById("shippingText").textContent = formatDzd(shipping);
-      document.getElementById("totalText").textContent = formatDzd(total);
+    function openCart() {
+      successToast.style.display = "none";
+      renderCart();
+      cartOverlay.classList.add("open");
     }
 
-    window.removeItem = function (index) {
-      cart.splice(index, 1);
-      updateCartUI();
+    function closeCart() {
+      cartOverlay.classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", (e) => {
+      if (e.target === cartOverlay) closeCart();
+    });
+
+    function renderCart() {
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      cartBadge.textContent = totalCount;
+
+      if (cart.length === 0) {
+        cartList.innerHTML = `<p style="text-align:center;color:#767676;font-size:13px;margin-top:40px;">السلة فارغة حالياً</p>`;
+        estimatedTotal.textContent = "0 DZD";
+        return;
+      }
+
+      cartList.innerHTML = "";
+      cart.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="cart-thumb"><img src="${item.img}" alt="${item.name}" /></div>
+          <div class="cart-meta">
+            <div class="cart-meta-title">${item.name}</div>
+            <div class="cart-meta-sub">${item.size} &nbsp;•&nbsp; ${formatPrice(item.price)}</div>
+            <div class="qty-bar">
+              <button type="button" onclick="changeQty(${index}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button type="button" onclick="changeQty(${index}, 1)">+</button>
+            </div>
+          </div>
+          <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
+        `;
+        cartList.appendChild(row);
+      });
+
+      const sub = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const ship = Number(wilayaSelect.value);
+      estimatedTotal.textContent = formatPrice(sub + ship);
+    }
+
+    window.changeQty = function(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
     };
 
-    wilayaSelect.addEventListener("change", updateCartUI);
+    wilayaSelect.addEventListener("change", renderCart);
 
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      orderMsg.style.display = "none";
-      drawerBackdrop.classList.add("open");
-      updateCartUI();
-    });
-
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      drawerBackdrop.classList.remove("open");
-    });
-
-    document.getElementById("confirmOrderBtn").addEventListener("click", () => {
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (cart.length === 0) return;
-      orderMsg.style.display = "block";
+      successToast.style.display = "block";
     });
 
-    renderRack();
-    renderViewer(true);
-    updateCartUI();
+    renderCart();
   </script>
 </body>
 </html>
