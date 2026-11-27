@@ -7,7 +7,6 @@
   <style>
     :root {
       --bg: #EFEFEF;
-      --surface: #F7F7F7;
       --card: #FFFFFF;
       --ink: #111111;
       --muted: #767676;
@@ -30,7 +29,6 @@
       min-height: 100vh;
     }
 
-    /* 1. Navbar */
     .navbar {
       display: flex;
       align-items: center;
@@ -80,13 +78,13 @@
       padding: 0 4px;
     }
 
-    /* 2. Stories Row */
     .stories-row {
       display: flex;
       gap: 14px;
       overflow-x: auto;
       padding: 8px 18px 14px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .stories-row::-webkit-scrollbar {
@@ -132,24 +130,22 @@
       font-weight: 500;
     }
 
-    /* 3. Subtitle */
     .collection-banner {
       text-align: center;
       font-size: 10px;
       letter-spacing: 1.8px;
       color: var(--muted);
       font-weight: 600;
-      margin: 14px 0 8px;
+      margin: 10px 0 6px;
       text-transform: uppercase;
     }
 
-    /* 4. Clothesline Stage (Exact Video Feel) */
+    /* سلك حر وخفيف بدون ارتجاف */
     .clothesline-stage {
       position: relative;
       width: 100%;
-      height: 390px;
+      height: 335px;
       overflow: hidden;
-      margin-top: 6px;
     }
 
     .cable-svg {
@@ -157,7 +153,7 @@
       top: 12px;
       left: 0;
       width: 100%;
-      height: 90px;
+      height: 85px;
       pointer-events: none;
       z-index: 2;
     }
@@ -167,12 +163,11 @@
       z-index: 3;
       display: flex;
       align-items: flex-start;
-      gap: 6px;
+      gap: 14px;
       overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 22px 28vw 30px;
+      -webkit-overflow-scrolling: touch;
+      padding: 22px 20px 18px;
       scrollbar-width: none;
-      cursor: grab;
     }
 
     .rack-track::-webkit-scrollbar {
@@ -180,27 +175,22 @@
     }
 
     .garment-slot {
-      flex: 0 0 155px;
-      scroll-snap-align: center;
+      flex: 0 0 150px;
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
-      transform-origin: top center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), flex-basis 0.4s ease;
       cursor: pointer;
     }
 
-    /* انحناء خفيف ليتبع تقوّس السلك */
     .garment-slot:nth-child(odd) {
-      margin-top: 10px;
+      margin-top: 6px;
     }
 
     .garment-slot:nth-child(even) {
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
-    /* مشبك معدني + بطاقة السعر الصغيرة كما في الفيديو */
     .clip-assembly {
       position: relative;
       display: flex;
@@ -229,15 +219,14 @@
       font-size: 9px;
       font-weight: 700;
       color: #111;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
       white-space: nowrap;
-      transform: rotate(-6deg);
+      transform: rotate(-4deg);
     }
 
     .garment-3d-wrap {
-      width: 150px;
-      height: 250px;
-      perspective: 1000px;
+      width: 145px;
+      height: 230px;
+      perspective: 700px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -246,26 +235,26 @@
     .garment-card {
       width: 100%;
       height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: top center;
+      will-change: transform;
+      transition: transform 0.22s ease-out;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .garment-card.turning-90 {
-      transform: rotateY(90deg) scale(1.06);
+    .garment-card.spin-90 {
+      transform: rotateY(90deg);
     }
 
-    .garment-card.front-on-rack {
-      transform: rotateY(0deg) scale(1.12);
+    .garment-card.active-front {
+      transform: rotateY(0deg) scale(1.05);
     }
 
     .garment-card img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.16));
       pointer-events: none;
     }
 
@@ -273,140 +262,40 @@
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      margin-top: -8px;
+      margin: 2px 0 12px;
     }
 
-    /* 5. Product Detail Overlay (Exact Second Half of Video) */
-    .product-modal {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 40;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px 22px 26px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(18px);
-      transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow-y: auto;
+    /* لوحة المقاس السريعة أسفل السلك أو في نافذة خفيفة */
+    .quick-bar {
+      margin: 0 16px 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
     }
 
-    .product-modal.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .modal-top {
-      width: 100%;
+    .quick-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
-    .close-pill {
-      background: none;
-      border: 0;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      padding: 6px 4px;
-    }
-
-    .modal-garment-stage {
-      width: 220px;
-      height: 255px;
-      perspective: 1000px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 4px 0 8px;
-    }
-
-    .modal-garment-rotator {
-      width: 100%;
-      height: 100%;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-garment-rotator.flip-view {
-      transform: rotateY(90deg);
-    }
-
-    .modal-garment-rotator img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.16));
-    }
-
-    .item-counter {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-    }
-
-    .modal-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .modal-price {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 4px 0 14px;
-      font-weight: 500;
-    }
-
-    /* Front / Back Tabs */
-    .view-tabs {
-      display: flex;
-      gap: 24px;
-      margin-bottom: 14px;
-    }
-
-    .view-tab {
-      background: none;
-      border: 0;
-      font-size: 13px;
-      color: var(--muted);
-      padding: 4px 2px;
-      cursor: pointer;
-      border-bottom: 1.5px solid transparent;
-      font-weight: 500;
-    }
-
-    .view-tab.active {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
+    .quick-title {
+      font-size: 15px;
       font-weight: 700;
     }
 
-    .size-caption {
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      text-transform: uppercase;
+    .quick-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
     }
 
-    /* Circular Size Buttons (S M L XL) */
     .size-circles {
       display: flex;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .size-circle {
@@ -417,9 +306,8 @@
       background: #fff;
       color: var(--ink);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .size-circle.selected {
@@ -430,38 +318,17 @@
 
     .cta-add {
       width: 100%;
-      max-width: 330px;
-      height: 48px;
+      height: 44px;
       border-radius: 999px;
       border: 0;
       background: var(--ink);
       color: #fff;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.15s ease;
     }
 
-    .cta-add:active {
-      transform: scale(0.98);
-    }
-
-    .cta-add.loading {
-      background: #8E8E8E;
-    }
-
-    .view-cart-link {
-      margin-top: 12px;
-      background: none;
-      border: 0;
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: underline;
-      cursor: pointer;
-      display: none;
-    }
-
-    /* 6. Cart Drawer (Exact Final Frame of Video) */
+    /* Cart Drawer */
     .cart-overlay {
       position: fixed;
       inset: 0;
@@ -469,7 +336,7 @@
       z-index: 60;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.2s ease;
     }
 
     .cart-overlay.open {
@@ -486,7 +353,7 @@
       background: #F4F4F4;
       z-index: 61;
       transform: translateX(-100%);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.22s ease-out;
       display: flex;
       flex-direction: column;
       padding: 18px 18px 24px;
@@ -535,8 +402,8 @@
     }
 
     .cart-thumb {
-      width: 58px;
-      height: 70px;
+      width: 54px;
+      height: 66px;
       border-radius: 8px;
       background: #EAEAEA;
       padding: 4px;
@@ -561,7 +428,7 @@
     .cart-meta-sub {
       font-size: 11px;
       color: var(--muted);
-      margin: 2px 0 8px;
+      margin: 2px 0 6px;
     }
 
     .qty-bar {
@@ -570,7 +437,7 @@
       background: #fff;
       border: 1px solid #DCDCDC;
       border-radius: 999px;
-      height: 28px;
+      height: 26px;
       padding: 0 6px;
       gap: 10px;
       font-size: 12px;
@@ -582,11 +449,6 @@
       font-size: 14px;
       cursor: pointer;
       padding: 0 4px;
-    }
-
-    .cart-item-price {
-      font-size: 13px;
-      font-weight: 600;
     }
 
     .cart-footer {
@@ -650,7 +512,6 @@
 </head>
 <body>
 
-  <!-- Top Navbar -->
   <header class="navbar">
     <div class="logo">QASBA</div>
     <div class="nav-icons">
@@ -676,45 +537,25 @@
     </div>
   </header>
 
-  <!-- Stories Row -->
   <section class="stories-row" id="storiesRow"></section>
 
-  <!-- Subtitle -->
   <div class="collection-banner">NEW COLLECTION &nbsp;•&nbsp; ALGERIAN STREETWEAR</div>
 
-  <!-- Curved Cable + Hanging Side Hoodies -->
   <section class="clothesline-stage">
-    <svg class="cable-svg" viewBox="0 0 400 90" preserveAspectRatio="none">
-      <path d="M -10 10 Q 200 44 410 10" fill="none" stroke="#8C8C8C" stroke-width="2" />
+    <svg class="cable-svg" viewBox="0 0 400 85" preserveAspectRatio="none">
+      <path d="M -10 10 Q 200 42 410 10" fill="none" stroke="#8C8C8C" stroke-width="2" />
     </svg>
     <div class="rack-track" id="rackTrack"></div>
   </section>
 
-  <div class="tap-hint">اسحب السلك واضغط على أي هودي لتدويره 90°</div>
+  <div class="tap-hint">اسحب السلك واضغط على أي هودي ليدور 90° إلى الوجه الأمامي</div>
 
-  <!-- Quick View Product Modal -->
-  <div class="product-modal" id="productModal">
-    <div class="modal-top">
-      <div class="logo" style="font-size:16px;">QASBA</div>
-      <button class="close-pill" id="closeModalBtn">Close &nbsp;✕</button>
+  <section class="quick-bar">
+    <div class="quick-top">
+      <div class="quick-title" id="selectedTitle">Hoodie Emerald — هودي زمردي</div>
+      <div class="quick-price" id="selectedPrice">4,500 DZD</div>
     </div>
 
-    <div class="modal-garment-stage">
-      <div class="modal-garment-rotator" id="modalRotator">
-        <img id="modalImg" src="" alt="Hoodie" />
-      </div>
-    </div>
-
-    <div class="item-counter" id="modalCounter">01 / 05</div>
-    <h2 class="modal-title" id="modalTitle">Hoodie Emerald</h2>
-    <div class="modal-price" id="modalPrice">4,500 DZD</div>
-
-    <div class="view-tabs">
-      <button type="button" class="view-tab active" data-view="front">Front</button>
-      <button type="button" class="view-tab" data-view="back">Back</button>
-    </div>
-
-    <div class="size-caption">SIZE</div>
     <div class="size-circles" id="sizeCircles">
       <button type="button" class="size-circle selected" data-size="S">S</button>
       <button type="button" class="size-circle" data-size="M">M</button>
@@ -722,11 +563,9 @@
       <button type="button" class="size-circle" data-size="XL">XL</button>
     </div>
 
-    <button type="button" class="cta-add" id="modalAddBtn">Add to cart</button>
-    <button type="button" class="view-cart-link" id="viewCartLink">View cart</button>
-  </div>
+    <button type="button" class="cta-add" id="addBtn">Add to cart</button>
+  </section>
 
-  <!-- Cart Drawer -->
   <div class="cart-overlay" id="cartOverlay">
     <aside class="cart-sheet">
       <div class="cart-header">
@@ -763,137 +602,56 @@
   </div>
 
   <script>
-    // مولد رسومات SVG نظيفة للهودي (جنب / أمام / خلف) ليعمل الموقع فوراً بدون أي صورة مكسورة
-    // وعند وضع رابط صورتك الحقيقية في sideImg أو frontImg أو backImg سيستخدمها تلقائياً
     function makeHoodieSVG(hex, shade, mode) {
-      let svg = "";
       if (mode === "side") {
-        svg = `
+        const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340">
-          <defs>
-            <linearGradient id="g_${hex.slice(1)}" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="${hex}"/>
-              <stop offset="100%" stop-color="${shade}"/>
-            </linearGradient>
-          </defs>
-          <!-- Hanger hook -->
           <path d="M108 18 C108 8, 120 8, 120 18 L114 34" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
-          <!-- Hood side profile -->
           <path d="M98 42 C132 34, 154 52, 150 86 C146 108, 128 112, 114 104 Z" fill="${shade}"/>
-          <!-- Body side profile -->
-          <path d="M84 54 C96 42, 118 44, 124 66 L132 266 C132 276, 82 278, 76 266 L74 96 C74 72, 78 60, 84 54 Z" fill="url(#g_${hex.slice(1)})"/>
-          <!-- Ribbed hem -->
+          <path d="M84 54 C96 42, 118 44, 124 66 L132 266 C132 276, 82 278, 76 266 L74 96 C74 72, 78 60, 84 54 Z" fill="${hex}"/>
           <rect x="76" y="254" width="56" height="18" rx="4" fill="${shade}"/>
-          <!-- Hanging sleeve -->
           <path d="M88 78 C104 78, 112 92, 114 118 L118 282 C118 290, 92 290, 90 282 L84 118 Z" fill="${hex}" stroke="${shade}" stroke-width="1.5"/>
-          <!-- Cuff -->
           <rect x="91" y="274" width="26" height="18" rx="4" fill="${shade}"/>
         </svg>`;
-      } else {
-        const pocket = mode === "front"
-          ? `<path d="M74 196 L146 196 L154 248 L66 248 Z" fill="${shade}" opacity="0.55"/>`
-          : `<path d="M76 54 Q110 86 144 54 L142 92 Q110 112 78 92 Z" fill="${shade}" opacity="0.75"/>`;
-        svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340">
-          <!-- Hanger -->
-          <path d="M110 14 C110 6, 120 6, 120 14 L115 26 L82 44 L148 44 L115 26" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Left & Right Sleeves -->
-          <path d="M62 54 L28 242 L48 246 L74 102 Z" fill="${shade}"/>
-          <path d="M158 54 L192 242 L172 246 L146 102 Z" fill="${shade}"/>
-          <!-- Cuffs -->
-          <rect x="27" y="238" width="21" height="16" rx="3" fill="${hex}"/>
-          <rect x="172" y="238" width="21" height="16" rx="3" fill="${hex}"/>
-          <!-- Torso -->
-          <path d="M64 50 L156 50 L162 268 L58 268 Z" fill="${hex}"/>
-          <!-- Hood -->
-          <path d="M76 46 C84 26, 136 26, 144 46 C136 68, 84 68, 76 46 Z" fill="${shade}"/>
-          ${pocket}
-          <!-- Waistband -->
-          <rect x="58" y="254" width="104" height="18" rx="3" fill="${shade}"/>
-        </svg>`;
+        return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
       }
+
+      const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340">
+        <path d="M110 14 C110 6, 120 6, 120 14 L115 26 L82 44 L148 44 L115 26" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M62 54 L28 242 L48 246 L74 102 Z" fill="${shade}"/>
+        <path d="M158 54 L192 242 L172 246 L146 102 Z" fill="${shade}"/>
+        <rect x="27" y="238" width="21" height="16" rx="3" fill="${hex}"/>
+        <rect x="172" y="238" width="21" height="16" rx="3" fill="${hex}"/>
+        <path d="M64 50 L156 50 L162 268 L58 268 Z" fill="${hex}"/>
+        <path d="M76 46 C84 26, 136 26, 144 46 C136 68, 84 68, 76 46 Z" fill="${shade}"/>
+        <path d="M74 196 L146 196 L154 248 L66 248 Z" fill="${shade}" opacity="0.55"/>
+        <rect x="58" y="254" width="104" height="18" rx="3" fill="${shade}"/>
+      </svg>`;
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    // استبدل مسارات الصور بروابط صورك الحقيقية متى ما رفعتها
     const PRODUCTS = [
-      {
-        id: 1,
-        name: "Hoodie Emerald",
-        arName: "هودي زمردي",
-        price: 4500,
-        hex: "#1E4D3B",
-        shade: "#143629",
-        sideImg: "",
-        frontImg: "",
-        backImg: ""
-      },
-      {
-        id: 2,
-        name: "Hoodie Ivory",
-        arName: "هودي عاجي",
-        price: 4500,
-        hex: "#EAE4D7",
-        shade: "#CFC7B6",
-        sideImg: "",
-        frontImg: "",
-        backImg: ""
-      },
-      {
-        id: 3,
-        name: "Hoodie Charcoal",
-        arName: "هودي فحمي",
-        price: 4500,
-        hex: "#232323",
-        shade: "#121212",
-        sideImg: "",
-        frontImg: "",
-        backImg: ""
-      },
-      {
-        id: 4,
-        name: "Hoodie Terracotta",
-        arName: "هودي طيني",
-        price: 4500,
-        hex: "#B85735",
-        shade: "#8E3F23",
-        sideImg: "",
-        frontImg: "",
-        backImg: ""
-      },
-      {
-        id: 5,
-        name: "Hoodie Slate",
-        arName: "هودي أزرق رمادي",
-        price: 4500,
-        hex: "#5D6D79",
-        shade: "#43505A",
-        sideImg: "",
-        frontImg: "",
-        backImg: ""
-      }
+      { id: 1, name: "Hoodie Emerald", arName: "هودي زمردي", price: 4500, hex: "#1E4D3B", shade: "#143629" },
+      { id: 2, name: "Hoodie Ivory", arName: "هودي عاجي", price: 4500, hex: "#EAE4D7", shade: "#CFC7B6" },
+      { id: 3, name: "Hoodie Charcoal", arName: "هودي فحمي", price: 4500, hex: "#232323", shade: "#121212" },
+      { id: 4, name: "Hoodie Terracotta", arName: "هودي طيني", price: 4500, hex: "#B85735", shade: "#8E3F23" },
+      { id: 5, name: "Hoodie Slate", arName: "هودي أزرق رمادي", price: 4500, hex: "#5D6D79", shade: "#43505A" }
     ].map(p => ({
       ...p,
-      sideImg: p.sideImg || makeHoodieSVG(p.hex, p.shade, "side"),
-      frontImg: p.frontImg || makeHoodieSVG(p.hex, p.shade, "front"),
-      backImg: p.backImg || makeHoodieSVG(p.hex, p.shade, "back")
+      sideImg: makeHoodieSVG(p.hex, p.shade, "side"),
+      frontImg: makeHoodieSVG(p.hex, p.shade, "front")
     }));
 
-    let currentIdx = 0;
-    let currentView = "front";
+    let selectedIdx = 0;
     let selectedSize = "S";
     let cart = [];
 
     const storiesRow = document.getElementById("storiesRow");
     const rackTrack = document.getElementById("rackTrack");
-    const productModal = document.getElementById("productModal");
-    const modalRotator = document.getElementById("modalRotator");
-    const modalImg = document.getElementById("modalImg");
-    const modalCounter = document.getElementById("modalCounter");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalPrice = document.getElementById("modalPrice");
-    const modalAddBtn = document.getElementById("modalAddBtn");
-    const viewCartLink = document.getElementById("viewCartLink");
+    const selectedTitle = document.getElementById("selectedTitle");
+    const selectedPrice = document.getElementById("selectedPrice");
+    const addBtn = document.getElementById("addBtn");
     const cartOverlay = document.getElementById("cartOverlay");
     const cartList = document.getElementById("cartList");
     const cartBadge = document.getElementById("cartBadge");
@@ -905,7 +663,6 @@
       return val.toLocaleString("en-US") + " DZD";
     }
 
-    // Build Stories
     PRODUCTS.forEach((p, idx) => {
       const st = document.createElement("div");
       st.className = "story";
@@ -917,15 +674,13 @@
         </div>
         <div class="story-label">Drop 0${idx + 1}</div>
       `;
-      st.addEventListener("click", () => handleGarmentTap(idx));
+      st.addEventListener("click", () => spinToFront(idx));
       storiesRow.appendChild(st);
     });
 
-    // Build Hanging Rack
     PRODUCTS.forEach((p, idx) => {
       const slot = document.createElement("div");
       slot.className = "garment-slot";
-      slot.id = "slot_" + idx;
       slot.innerHTML = `
         <div class="clip-assembly">
           <div class="metal-hook"></div>
@@ -933,105 +688,45 @@
         </div>
         <div class="garment-3d-wrap">
           <div class="garment-card" id="card_${idx}">
-            <img id="rackImg_${idx}" src="${p.sideImg}" alt="${p.name}" />
+            <img id="img_${idx}" src="${p.sideImg}" alt="${p.name}" />
           </div>
         </div>
       `;
-      slot.addEventListener("click", () => handleGarmentTap(idx));
+      slot.addEventListener("click", () => spinToFront(idx));
       rackTrack.appendChild(slot);
     });
 
-    // حركة اهتزاز خفيفة أثناء السحب الأفقي للسلك
-    let scrollTimer = null;
-    rackTrack.addEventListener("scroll", () => {
-      document.querySelectorAll(".garment-slot").forEach((el, i) => {
-        el.style.transform = i % 2 === 0 ? "rotate(2.2deg)" : "rotate(-2.2deg)";
+    // دوران خفيف وسريع 90 درجة لإظهار الوجه الأمامي مباشرة على السلك
+    function spinToFront(idx) {
+      PRODUCTS.forEach((_, i) => {
+        if (i !== idx) {
+          const otherCard = document.getElementById("card_" + i);
+          const otherImg = document.getElementById("img_" + i);
+          otherCard.classList.remove("active-front", "spin-90");
+          otherImg.src = PRODUCTS[i].sideImg;
+        }
       });
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        document.querySelectorAll(".garment-slot").forEach(el => {
-          el.style.transform = "rotate(0deg)";
-        });
-      }, 130);
-    });
 
-    // الحركة الأساسية: الضغط على الهودي المعلّق -> يدور 90 درجة للوجه الأمامي -> تفتح بطاقة المقاس
-    function handleGarmentTap(idx) {
-      currentIdx = idx;
-      currentView = "front";
+      selectedIdx = idx;
       const p = PRODUCTS[idx];
+      selectedTitle.textContent = `${p.name} — ${p.arName}`;
+      selectedPrice.textContent = formatPrice(p.price);
+
       const card = document.getElementById("card_" + idx);
-      const rackImg = document.getElementById("rackImg_" + idx);
+      const img = document.getElementById("img_" + idx);
 
-      // 1. دوران 90 درجة على السلك
-      card.classList.add("turning-90");
+      card.classList.remove("active-front");
+      card.classList.add("spin-90");
 
-      setTimeout(() => {
-        // 2. تبديل الصورة من الجنب إلى الوجه الأمامي في منتصف اللفة
-        rackImg.src = p.frontImg;
-        card.classList.remove("turning-90");
-        card.classList.add("front-on-rack");
-      }, 240);
-
-      setTimeout(() => {
-        // 3. فتح نافذة المنتج والمقاسات
-        openProductModal(idx);
-      }, 560);
-    }
-
-    function openProductModal(idx) {
-      const p = PRODUCTS[idx];
-      modalCounter.textContent = `0${idx + 1} / 0${PRODUCTS.length}`;
-      modalTitle.textContent = `${p.name} — ${p.arName}`;
-      modalPrice.textContent = formatPrice(p.price);
-      modalImg.src = p.frontImg;
-
-      document.querySelectorAll(".view-tab").forEach(t => {
-        t.classList.toggle("active", t.dataset.view === "front");
-      });
-
-      modalAddBtn.textContent = "Add to cart";
-      modalAddBtn.classList.remove("loading");
-      viewCartLink.style.display = "none";
-      productModal.classList.add("open");
-    }
-
-    function closeProductModal() {
-      productModal.classList.remove("open");
-      const p = PRODUCTS[currentIdx];
-      const card = document.getElementById("card_" + currentIdx);
-      const rackImg = document.getElementById("rackImg_" + currentIdx);
-
-      // إعادة الهودي لوضعية الجنب بدوران 90 درجة عكسي
-      card.classList.add("turning-90");
-      setTimeout(() => {
-        rackImg.src = p.sideImg;
-        card.classList.remove("turning-90", "front-on-rack");
-      }, 220);
-    }
-
-    document.getElementById("closeModalBtn").addEventListener("click", closeProductModal);
-
-    // Front / Back Switch inside Modal
-    document.querySelectorAll(".view-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        const target = tab.dataset.view;
-        if (target === currentView) return;
-        currentView = target;
-
-        document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-
-        modalRotator.classList.add("flip-view");
+      requestAnimationFrame(() => {
         setTimeout(() => {
-          const p = PRODUCTS[currentIdx];
-          modalImg.src = target === "front" ? p.frontImg : p.backImg;
-          modalRotator.classList.remove("flip-view");
-        }, 210);
+          img.src = p.frontImg;
+          card.classList.remove("spin-90");
+          card.classList.add("active-front");
+        }, 110);
       });
-    });
+    }
 
-    // Size Selection
     document.querySelectorAll(".size-circle").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".size-circle").forEach(b => b.classList.remove("selected"));
@@ -1040,41 +735,22 @@
       });
     });
 
-    // Add to Cart Flow (Matches Video: Add to cart -> Loading -> Added to cart -> Open Cart)
-    modalAddBtn.addEventListener("click", () => {
-      const p = PRODUCTS[currentIdx];
-      modalAddBtn.classList.add("loading");
-      modalAddBtn.textContent = "Adding...";
-
-      setTimeout(() => {
-        const existing = cart.find(item => item.id === p.id && item.size === selectedSize);
-        if (existing) {
-          existing.qty += 1;
-        } else {
-          cart.push({
-            id: p.id,
-            name: p.name,
-            size: selectedSize,
-            price: p.price,
-            img: p.frontImg,
-            qty: 1
-          });
-        }
-
-        renderCart();
-        modalAddBtn.classList.remove("loading");
-        modalAddBtn.textContent = "Added to cart";
-        viewCartLink.style.display = "inline-block";
-
-        setTimeout(() => {
-          closeProductModal();
-          openCart();
-        }, 550);
-      }, 380);
-    });
-
-    viewCartLink.addEventListener("click", () => {
-      closeProductModal();
+    addBtn.addEventListener("click", () => {
+      const p = PRODUCTS[selectedIdx];
+      const existing = cart.find(item => item.id === p.id && item.size === selectedSize);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: p.id,
+          name: p.name,
+          size: selectedSize,
+          price: p.price,
+          img: p.frontImg,
+          qty: 1
+        });
+      }
+      renderCart();
       openCart();
     });
 
